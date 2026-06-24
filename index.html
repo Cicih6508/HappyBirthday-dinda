@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sayangg 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║              ✏️  PANDUAN KUSTOMISASI                        ║
+     ║  Cari bagian bertanda  ✏️  untuk mengubah:                  ║
+     ║   • Teks / ucapan                                           ║
+     ║   • Lagu (src audio)                                        ║
+     ║   • Foto (src gambar) — 3 foto                              ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+
+
+  <!-- ───────────── LOADING SCREEN ───────────── -->
+  <div id="loading-screen" class="screen active">
+    <div class="loading-content">
+      <div class="loading-petals">
+        <span>🌸</span><span>✨</span><span>🎀</span><span>🌷</span><span>💫</span>
+      </div>
+      <p class="loading-label">preparing something special for you</p>
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+
+  <!-- ───────────── PIN SCREEN ───────────── -->
+  <div id="pin-screen" class="screen">
+    <div class="pin-bg-deco">
+      <span>🎀</span><span>🌸</span><span>✨</span><span>🌷</span><span>💫</span><span>🎀</span>
+    </div>
+    <div class="pin-card">
+
+      <!-- ✏️ Ubah teks di atas PIN -->
+      <p class="pin-top-label">for you, my love</p>
+
+      <div class="pin-lock-icon">🔒</div>
+
+      <!-- ✏️ Ubah teks kecil di bawah ikon kunci -->
+      <p class="pin-sub">enter our secret code</p>
+
+      <div class="pin-display">
+        <span class="pin-dot" id="d0"></span>
+        <span class="pin-dot" id="d1"></span>
+        <span class="pin-dot" id="d2"></span>
+        <span class="pin-dot" id="d3"></span>
+        <span class="pin-dot" id="d4"></span>
+        <span class="pin-dot" id="d5"></span>
+      </div>
+      <div id="pin-error" class="pin-error hidden">incorrect code, try again 💔</div>
+      <div class="pin-grid">
+        <button class="pin-btn" data-val="1">1</button>
+        <button class="pin-btn" data-val="2">2</button>
+        <button class="pin-btn" data-val="3">3</button>
+        <button class="pin-btn" data-val="4">4</button>
+        <button class="pin-btn" data-val="5">5</button>
+        <button class="pin-btn" data-val="6">6</button>
+        <button class="pin-btn" data-val="7">7</button>
+        <button class="pin-btn" data-val="8">8</button>
+        <button class="pin-btn" data-val="9">9</button>
+        <button class="pin-btn pin-empty"></button>
+        <button class="pin-btn" data-val="0">0</button>
+        <button class="pin-btn pin-del" id="pin-del">⌫</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ───────────── GIFT ANIMATION SCREEN ───────────── -->
+  <div id="gift-screen" class="screen">
+    <div class="gift-wrapper">
+      <!-- ✏️ Ubah teks animasi kado -->
+      <p class="gift-label">opening your gift</p>
+      <div class="gift-box" id="gift-box">
+        <div class="gift-lid" id="gift-lid">
+          <div class="gift-ribbon-v"></div>
+          <div class="gift-ribbon-h"></div>
+          <div class="gift-bow">🎀</div>
+        </div>
+        <div class="gift-body">
+          <div class="gift-stripe-v"></div>
+          <div class="gift-stripe-h"></div>
+        </div>
+      </div>
+      <div class="gift-stars" id="gift-stars"></div>
+    </div>
+  </div>
+
+
+  <!-- ───────────── MAIN WEBSITE ───────────── -->
+  <div id="main-site" class="hidden">
+
+    <!-- ──────────────────────────────────────────────
+         ✏️  LAGU
+         Ganti src di bawah dengan path file musikmu.
+         Contoh lokal  : src="lagu.mp3"
+         Contoh online : src="https://example.com/lagu.mp3"
+    ─────────────────────────────────────────────── -->
+    <audio id="bg-music" loop>
+      <source src="lagu.mp3" type="audio/mpeg" />
+    </audio>
+    <button id="music-toggle" title="Toggle Music">🎵</button>
+
+
+    <!-- ─── SECTION 1: Hero ─── -->
+    <section id="sec-hero" class="section hero-section">
+      <div class="hero-floaties">
+        <span>🌸</span><span>🎀</span><span>✨</span><span>🌷</span><span>💫</span>
+        <span>🌸</span><span>🎀</span><span>✨</span><span>🌷</span>
+      </div>
+      <div class="hero-content">
+
+        <!-- ✏️ Teks kecil di atas nama -->
+        <p class="hero-eyebrow">today is your day</p>
+
+        <!-- ✏️ Judul utama & nama -->
+        <h1 class="hero-title">Happy Birthday<br /><span class="hero-name">Dinda</span></h1>
+
+        <!-- ✏️ Teks kecil di bawah nama -->
+        <p class="hero-sub">it's your special day 🎀</p>
+
+        <div class="hero-divider"></div>
+        <div class="scroll-arrow">↓</div>
+      </div>
+    </section>
+
+
+    <!-- ─── SECTION 2: Date Counter ─── -->
+    <section id="sec-date" class="section date-section">
+
+      <!-- ✏️ Teks eyebrow -->
+      <p class="section-eyebrow">the day you came to life</p>
+
+      <!-- ✏️ Tanggal lahir: ubah angka 25 dan 2003, serta nama bulan -->
+      <div class="date-display" id="date-display">
+        <span class="date-part" id="dp-day">25</span>
+        <span class="date-sep">Juni</span>
+        <span class="date-part" id="dp-year">2003</span>
+      </div>
+
+      <div class="date-arrow-down">↓</div>
+      <p class="date-now-label">today</p>
+
+      <!-- ✏️ Tanggal sekarang (teks tampilan saja) -->
+      <div class="date-now">25 Juni 2026</div>
+
+      <div class="days-counter hidden" id="days-counter">
+        <!-- ✏️ Label di atas & bawah angka hari -->
+        <p class="days-label">days you've made this world brighter</p>
+        <div class="days-number" id="days-number">0</div>
+        <p class="days-sub">days of you 🌸</p>
+      </div>
+    </section>
+
+
+    <!-- ─── SECTION 3: Letter ─── -->
+    <section id="sec-letter" class="section letter-section">
+      <p class="section-eyebrow">words from the heart</p>
+      <h2 class="section-title">a letter for you</h2>
+      <div class="letter-card">
+        <div class="letter-deco-top">🎀 ✨ 🎀</div>
+        <!-- Teks surat dikelola di script.js — cari variabel LETTER_TEXT -->
+        <div class="letter-text" id="letter-text"></div>
+        <div class="letter-cursor" id="letter-cursor">|</div>
+      </div>
+    </section>
+
+
+    <!-- ─── SECTION 4: Photo Memories ─── -->
+    <section id="sec-photos" class="section photos-section">
+      <p class="section-eyebrow">captured in time</p>
+      <h2 class="section-title">our photo memories</h2>
+      <div class="frames-container">
+
+        <!-- ══════════════════════════════════════
+             ✏️  FOTO 1 — foto masa kecil
+             Ganti  foto1.jpg  dengan nama file fotomu.
+             Taruh file foto di folder yang sama dengan index.html.
+             Ubah juga caption di bawah bingkai.
+        ══════════════════════════════════════ -->
+        <div class="photo-frame frame-tilt-left">
+          <div class="frame-inner">
+            <img src="foto1.jpg" alt="little dinda" class="frame-photo" />
+          </div>
+          <div class="frame-bow top-right">🎀</div>
+          <!-- ✏️ Caption bingkai 1 -->
+          <p class="frame-caption">little dinda ✨</p>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             ✏️  FOTO 2
+        ══════════════════════════════════════ -->
+        <div class="photo-frame frame-tilt-right">
+          <div class="frame-inner">
+            <img src="foto2.jpg" alt="now & always" class="frame-photo" />
+          </div>
+          <div class="frame-bow top-left">🌸</div>
+          <!-- ✏️ Caption bingkai 2 -->
+          <p class="frame-caption">now & always 💕</p>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             ✏️  FOTO 3
+        ══════════════════════════════════════ -->
+        <div class="photo-frame frame-tilt-left">
+          <div class="frame-inner">
+            <img src="foto3.jpg" alt="you, always" class="frame-photo" />
+          </div>
+          <div class="frame-bow bottom-right">✨</div>
+          <!-- ✏️ Caption bingkai 3 -->
+          <p class="frame-caption">you, always 🌷</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ─── SECTION 5: Digital Bouquet ─── -->
+    <section id="sec-bouquet" class="section bouquet-section">
+
+      <!-- ✏️ Teks eyebrow & judul bouquet -->
+      <p class="section-eyebrow">a gift that never wilts</p>
+      <h2 class="section-title">a digital bouquet</h2>
+
+      <div class="bouquet-wrapper" id="bouquet-wrapper">
+        <!-- Bunga dirender otomatis oleh script.js -->
+      </div>
+
+      <!-- ✏️ Teks catatan di bawah bouquet -->
+      <p class="bouquet-note">because you deserve flowers every single day 🌹</p>
+    </section>
+
+
+    <!-- ─── SECTION 6: Closing ─── -->
+    <section id="sec-closing" class="section closing-section">
+      <p class="section-eyebrow">from my heart</p>
+
+      <!-- ✏️ Judul section penutup -->
+      <h2 class="section-title">my wishes for you</h2>
+
+      <div class="closing-card">
+        <div class="closing-deco">🌸 🎀 🌷</div>
+
+        <!-- ✏️ Isi kata-kata penutup / harapan pribadi -->
+        <p class="closing-text">
+          Live a long life, my love. I want to keep seeing your smile every day, hearing your voice that always manages to calm me down, and feeling your embrace whenever the world feels too heavy. So please, take good care of yourself. Be healthier, be stronger, not only for yourself but also for me, because I need you in every step of my life.
+          <br /><br />
+          Whenever you're tired, remember that I'm here beside you. Not to take away your burdens, but to remind you that you don't have to carry them alone. Let me be part of every chapter of your journey. I want to be there through your falls, your rise, and every ordinary day in between.
+          <br /><br />
+          When you're hurting, I feel it too. When you're happy, no one could be happier than I am. So please, stay with me for a long time. Let us grow old together. Let me keep loving you, not just today, but for as long as I have breath left to say your name.
+          <br /><br />
+          I Love u sayangg 
+        </p>
+
+        <!-- ✏️ Nama pengirim -->
+        <div class="closing-sign">— daniel</div>
+        <div class="closing-deco">✨ 💫 ✨</div>
+      </div>
+    </section>
+
+
+    <footer class="site-footer">
+      <!-- ✏️ Teks footer -->
+      made with love, for you 🌸
+    </footer>
+
+  </div><!-- end #main-site -->
+
+  <script src="script.js"></script>
+</body>
+</html>
